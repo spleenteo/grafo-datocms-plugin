@@ -98,6 +98,10 @@ const LABEL_MODES: { value: LabelMode; label: string }[] = [
   { value: 'focus', label: 'On focus' },
 ];
 
+// SegmentedControl has no per-option tooltip: one tooltip on the group explains the three modes.
+const LABEL_MODES_HELP =
+  'Record names on the nodes. Smart: the 40 most connected in view, plus the selection and its neighbours. All: every node. On focus: only the selection and its neighbours.';
+
 const SEARCH_ID = 'grafo-search';
 
 const ZOOM_ACTIONS = [
@@ -193,14 +197,17 @@ export default function CanvasControls(props: Props) {
       )}
 
       <div className={`${styles.corner} ${styles.topRight}`}>
-        <div className={styles.auto}>
-          <SegmentedControl
-            ariaLabel="Labels"
-            options={LABEL_MODES}
-            value={labelMode}
-            onChange={props.onLabelModeChange}
-          />
-        </div>
+        <Tooltip label={LABEL_MODES_HELP} long placement="bottom">
+          <div className={`${styles.labels} ${styles.auto}`}>
+            <span id="grafo-labels-caption">Labels</span>
+            <SegmentedControl
+              ariaLabelledBy="grafo-labels-caption"
+              options={LABEL_MODES}
+              value={labelMode}
+              onChange={props.onLabelModeChange}
+            />
+          </div>
+        </Tooltip>
       </div>
 
       <div className={styles.bottomBar}>

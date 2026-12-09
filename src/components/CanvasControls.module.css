@@ -126,6 +126,9 @@
   color: var(--color--ink-subtle);
 }
 
+.labels {
+  composes: distance;
+}
 
 .range {
   display: flex;
