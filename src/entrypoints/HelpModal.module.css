@@ -1,7 +1,7 @@
 .root {
   padding: var(--spacing-l);
   color: var(--color--ink);
-  font-size: var(--font-size-s);
+  font-size: 0.875rem;
 }
 
 .heading {
@@ -19,7 +19,7 @@
 }
 
 .table td {
-  padding: var(--spacing-xs) var(--spacing-s) var(--spacing-xs) 0;
+  padding: calc(var(--spacing-s) / 2) var(--spacing-s) calc(var(--spacing-s) / 2) 0;
   vertical-align: top;
 }
 
@@ -44,7 +44,7 @@
 }
 
 .list li {
-  margin-bottom: var(--spacing-xs);
+  margin-bottom: calc(var(--spacing-s) / 2);
 }
 
 .text {

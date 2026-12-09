@@ -29,7 +29,7 @@
 
 .headerActions {
   display: flex;
-  gap: var(--spacing-xs);
+  gap: calc(var(--spacing-s) / 2);
 }
 
 .models {
@@ -42,11 +42,11 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-s);
-  padding: var(--spacing-xs) var(--spacing-s);
+  padding: calc(var(--spacing-s) / 2) var(--spacing-s);
   border-radius: 6px;
   cursor: pointer;
   user-select: none;
-  font-size: var(--font-size-s);
+  font-size: 0.875rem;
 }
 
 .model.off {
@@ -80,7 +80,7 @@
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-xs);
+  gap: calc(var(--spacing-s) / 2);
 }
 
 .chip {
@@ -111,7 +111,7 @@
 
 .empty {
   margin: 0;
-  font-size: var(--font-size-s);
+  font-size: 0.875rem;
   color: var(--color--ink-subtle);
 }
 
@@ -155,13 +155,13 @@
 .fieldGroup {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
+  gap: calc(var(--spacing-s) / 2);
 }
 
 .groupLabel {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
+  gap: calc(var(--spacing-s) / 2);
   min-width: 0;
   font-size: var(--font-size-xs);
   color: var(--color--ink-subtle);
@@ -178,7 +178,7 @@
 
 .outsideLabel {
   composes: sectionHeading from './shared.module.css';
-  margin: var(--spacing-xs) 0 0;
+  margin: calc(var(--spacing-s) / 2) 0 0;
 }
 
 /* Model the field links to: secondary, so the label stays the chip's name. */

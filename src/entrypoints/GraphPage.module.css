@@ -13,5 +13,5 @@
 
 .error {
   margin: 0;
-  color: var(--alert-color, var(--color--ink));
+  color: var(--color--ink-danger, var(--color--ink));
 }
