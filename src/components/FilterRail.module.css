@@ -83,14 +83,6 @@
   gap: calc(var(--spacing-s) / 2);
 }
 
-.chip {
-  padding: 2px var(--spacing-s);
-  border-radius: var(--radius-s);
-  font: inherit;
-  font-size: var(--font-size-xs);
-  cursor: pointer;
-  user-select: none;
-}
 
 .on {
   background: var(--color--selected--surface);
@@ -98,11 +90,6 @@
   border: 1px solid var(--color--selected--border);
 }
 
-.chipOff {
-  background: transparent;
-  color: var(--color--ink-subtle);
-  border: 1px solid var(--color--border);
-}
 
 .actions {
   display: flex;

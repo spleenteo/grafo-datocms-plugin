@@ -5,6 +5,7 @@ import RawButton from 'datocms-react-ui/RawButton';
 import SegmentedControl from 'datocms-react-ui/SegmentedControl';
 import StringInput from 'datocms-react-ui/StringInput';
 import SwitchInput from 'datocms-react-ui/SwitchInput';
+import Tooltip from 'datocms-react-ui/Tooltip';
 import { memo, useMemo, useState, type KeyboardEvent } from 'react';
 import { fieldStats, linksInto } from '../data/fieldStats';
 import { normalizeForSearch, orderModels, withoutLeadingSymbols, type ModelSort } from '../data/modelList';
@@ -291,16 +292,15 @@ function FilterRail({ graph, colorIndex, filters, onChange, resetFilters, onHelp
         />
         <div className={styles.chips}>
           {NODE_STATUSES.map((status) => (
-            <button
-              key={status}
-              type="button"
-              className={`${styles.chip} ${filters.statuses.has(status) ? styles.on : styles.chipOff}`}
-              title={`${statusCounts[status]} records`}
-              aria-pressed={filters.statuses.has(status)}
-              onClick={() => toggleStatus(status)}
-            >
-              {STATUS_LABEL[status]}
-            </button>
+            <Tooltip key={status} label={`${statusCounts[status]} records`}>
+              <Button
+                tone="soft"
+                size="micro"
+                label={STATUS_LABEL[status]}
+                pressed={filters.statuses.has(status)}
+                onClick={() => toggleStatus(status)}
+              />
+            </Tooltip>
           ))}
         </div>
       </section>
@@ -352,20 +352,26 @@ function FilterRail({ graph, colorIndex, filters, onChange, resetFilters, onHelp
                   const isOn = filters.fields.has(index);
                   const targets = targetNames(fieldTargets[index], isOutside);
                   return (
-                    <button
+                    <Tooltip
                       key={index}
-                      type="button"
-                      className={`${styles.chip} ${isOn ? styles.on : styles.chipOff}`}
-                      title={`${fieldTitle(field, graph)} → ${targets.join(', ')} · ${field.apiKey} · ${fieldCounts[index]} relations`}
-                      aria-pressed={isOn}
-                      onClick={() => toggleIndex('fields', index)}
+                      label={`${fieldTitle(field, graph)} → ${targets.join(', ')} · ${field.apiKey} · ${fieldCounts[index]} relations`}
                     >
-                      {fieldLabel(field)}
-                      <span className={styles.chipTarget}>
-                        {' → '}
-                        {targetHint(targets)}
-                      </span>
-                    </button>
+                      <Button
+                        tone="soft"
+                        size="micro"
+                        label={
+                          <>
+                            {fieldLabel(field)}
+                            <span className={styles.chipTarget}>
+                              {' → '}
+                              {targetHint(targets)}
+                            </span>
+                          </>
+                        }
+                        pressed={isOn}
+                        onClick={() => toggleIndex('fields', index)}
+                      />
+                    </Tooltip>
                   );
                 })}
               </div>

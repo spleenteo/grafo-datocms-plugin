@@ -1,5 +1,7 @@
 import Button from 'datocms-react-ui/Button';
+import EntityRow from 'datocms-react-ui/EntityRow';
 import RangeInput from 'datocms-react-ui/RangeInput';
+import RowList from 'datocms-react-ui/RowList';
 import SegmentedControl from 'datocms-react-ui/SegmentedControl';
 import StringInput from 'datocms-react-ui/StringInput';
 import Tooltip from 'datocms-react-ui/Tooltip';
@@ -152,29 +154,29 @@ export default function CanvasControls(props: Props) {
         </p>
       )}
       {results !== null && hasResults && (
-        <ul className={styles.results} aria-label="Matching models and records">
-          {results.models.map((m) => (
-            <li key={`m${m.index}`}>
-              <button type="button" onClick={() => props.onPickModel(m.index)}>
-                <span className={styles.resultTitle}>{m.name}</span>
-                <span className={styles.resultModel}>Model · {m.count} records</span>
-              </button>
-            </li>
-          ))}
-          {results.records.map((r) => (
-            <li key={r.id}>
-              <button type="button" onClick={() => props.onPickResult(r.id)}>
-                <span className={styles.resultTitle}>{r.title}</span>
-                <span className={styles.resultModel}>{r.modelName}</span>
-              </button>
-            </li>
-          ))}
+        <div className={styles.results} role="group" aria-label="Matching models and records">
+          <RowList>
+            {results.models.map((m) => (
+              <RowList.Item key={`m${m.index}`} onClick={() => props.onPickModel(m.index)}>
+                <EntityRow layout="row" title={m.name}>
+                  Model · {m.count} records
+                </EntityRow>
+              </RowList.Item>
+            ))}
+            {results.records.map((r) => (
+              <RowList.Item key={r.id} onClick={() => props.onPickResult(r.id)}>
+                <EntityRow layout="row" title={r.title}>
+                  {r.modelName}
+                </EntityRow>
+              </RowList.Item>
+            ))}
+          </RowList>
           {results.recordCount > results.records.length && (
-            <li className={styles.resultsMore}>
+            <p className={styles.resultsMore}>
               +{results.recordCount - results.records.length} more records
-            </li>
+            </p>
           )}
-        </ul>
+        </div>
       )}
     </div>
   );

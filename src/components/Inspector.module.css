@@ -15,7 +15,7 @@
 
 .empty {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--font-size-m);
   color: var(--color--ink-subtle);
 }
 
@@ -38,7 +38,7 @@
   gap: calc(var(--spacing-s) / 2);
   padding: 2px var(--spacing-s);
   border: 1px solid var(--color--border);
-  border-radius: 4px;
+  border-radius: var(--radius-s);
   font-size: var(--font-size-xs);
 }
 
@@ -65,40 +65,18 @@
   composes: sectionHeading from './shared.module.css';
 }
 
-.row {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-s);
-  width: 100%;
-  padding: calc(var(--spacing-s) / 2) var(--spacing-s);
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--color--ink);
-  font: inherit;
-  font-size: 0.875rem;
-  text-align: left;
-  cursor: pointer;
+/* EntityRow gives its image a 20px square: the dot sits in its middle. */
+.dotSlot {
+  padding: 6px;
+  box-sizing: border-box;
 }
 
-.row:hover {
-  background: var(--color--selected--surface);
+.dotSlot .dot {
+  display: block;
 }
 
-.row:focus-visible {
-  outline: 2px solid var(--color--focus--border);
-}
-
-.hidden {
-  color: var(--color--ink-subtle);
-}
-
-.rowTitle {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.srOnly {
+  composes: srOnly from './shared.module.css';
 }
 
 .field {
@@ -108,13 +86,12 @@
   color: var(--color--ink-subtle);
 }
 
-
 .modelLine {
   display: flex;
   align-items: center;
   gap: var(--spacing-s);
   min-width: 0;
-  font-size: 0.875rem;
+  font-size: var(--font-size-m);
   color: var(--color--ink);
   overflow-wrap: anywhere;
 }

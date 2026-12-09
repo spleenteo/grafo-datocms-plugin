@@ -1,4 +1,7 @@
 import Button from 'datocms-react-ui/Button';
+import EntityRow from 'datocms-react-ui/EntityRow';
+import RowList from 'datocms-react-ui/RowList';
+import Tooltip from 'datocms-react-ui/Tooltip';
 import type { ComponentProps } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { relationsOf, type Relation } from '../data/relationsOf';
@@ -101,31 +104,56 @@ export default function Inspector({
   const node = graph.nodes[nodeIndex];
   const model = graph.models[node.model];
 
+  // A relation hidden by the filters cannot be selected on the canvas: its
+  // row is muted and opens the record instead.
   const renderRows = (list: Relation[]) =>
-    list.map((r, i) => {
-      const other = graph.nodes[r.nodeIndex];
-      const field = graph.fields[r.field];
-      const isVisible = visibleIds.has(other.id);
-      return (
-        <button
-          key={`${r.nodeIndex}-${r.field}-${i}`}
-          type="button"
-          className={`${styles.row} ${isVisible ? '' : styles.hidden}`}
-          aria-label={isVisible ? undefined : `${other.title}, hidden by filters, opens the record`}
-          title={isVisible ? undefined : 'Hidden by the filters: opens the record'}
-          onClick={() => (isVisible ? onSelectNode(other.id) : onOpenNode(r.nodeIndex))}
-        >
-          <span
-            className={styles.dot}
-            style={{ background: modelColor(colorIndex[other.model]) }}
-          />
-          <span className={styles.rowTitle}>{other.title}</span>
-          <span className={styles.field} title={fieldTitle(field, graph)}>
-            {fieldLabel(field)}
-          </span>
-        </button>
-      );
-    });
+    list.length > 0 && (
+      <RowList density="compact">
+        {list.map((r, i) => {
+          const other = graph.nodes[r.nodeIndex];
+          const field = graph.fields[r.field];
+          const isVisible = visibleIds.has(other.id);
+          return (
+            <RowList.Item
+              key={`${r.nodeIndex}-${r.field}-${i}`}
+              muted={!isVisible}
+              onClick={() => (isVisible ? onSelectNode(other.id) : onOpenNode(r.nodeIndex))}
+            >
+              <EntityRow
+                layout="inline"
+                image={
+                  <span className={styles.dotSlot}>
+                    <span
+                      className={styles.dot}
+                      style={{ background: modelColor(colorIndex[other.model]) }}
+                    />
+                  </span>
+                }
+                title={
+                  isVisible ? (
+                    other.title
+                  ) : (
+                    <Tooltip label="Hidden by the filters: opens the record">
+                      <span>{other.title}</span>
+                    </Tooltip>
+                  )
+                }
+                afterTitle={
+                  isVisible ? undefined : (
+                    <span className={styles.srOnly}>, hidden by filters, opens the record</span>
+                  )
+                }
+                trailing={
+                  <Tooltip label={fieldTitle(field, graph)}>
+                    <span className={styles.field}>{fieldLabel(field)}</span>
+                  </Tooltip>
+                }
+              />
+            </RowList.Item>
+          );
+        })}
+      </RowList>
+    );
 
   const details: [string, string][] = [];
   const created = formatDate(node.createdAt);
