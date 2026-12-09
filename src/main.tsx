@@ -1,5 +1,6 @@
 import { connect } from 'datocms-plugin-sdk';
-import { Spinner } from 'datocms-react-ui';
+import Canvas from 'datocms-react-ui/Canvas';
+import Spinner from 'datocms-react-ui/Spinner';
 import { lazy, Suspense } from 'react';
 import { render } from './utils/render';
 import 'datocms-react-ui/styles.css';
@@ -14,15 +15,22 @@ connect({
     return [
       {
         label: 'Grafo',
-        icon: 'diagram-project',
+        icon: 'network',
         placement: ['after', 'configuration'],
         pointsTo: { pageId: 'graph' },
       },
     ];
   },
   renderConfigScreen(ctx) {
+    // The fallback needs its own Canvas: react-ui components read their texts from it.
     render(
-      <Suspense fallback={<Spinner size={30} placement="centered" />}>
+      <Suspense
+        fallback={
+          <Canvas ctx={ctx}>
+            <Spinner />
+          </Canvas>
+        }
+      >
         <LazyConfigScreen ctx={ctx} />
       </Suspense>,
     );
@@ -31,7 +39,13 @@ connect({
     switch (pageId) {
       case 'graph':
         render(
-          <Suspense fallback={<Spinner size={60} placement="centered" />}>
+          <Suspense
+            fallback={
+              <Canvas ctx={ctx} noAutoResizer>
+                <Spinner />
+              </Canvas>
+            }
+          >
             <LazyGraphPage ctx={ctx} />
           </Suspense>,
         );
@@ -42,7 +56,13 @@ connect({
     switch (modalId) {
       case 'help':
         render(
-          <Suspense fallback={<Spinner size={30} placement="centered" />}>
+          <Suspense
+            fallback={
+              <Canvas ctx={ctx}>
+                <Spinner />
+              </Canvas>
+            }
+          >
             <LazyHelpModal ctx={ctx} />
           </Suspense>,
         );

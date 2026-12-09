@@ -1,4 +1,5 @@
-import { Button } from 'datocms-react-ui';
+import Button from 'datocms-react-ui/Button';
+import type { ComponentProps } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { relationsOf, type Relation } from '../data/relationsOf';
 import { fieldLabel, fieldTitle } from '../data/types';
@@ -18,6 +19,25 @@ interface Props {
   onClose: () => void;
   locale: string;
   resolveCreatorName: (creator: NonNullable<GraphNode['creator']>) => Promise<string | null>;
+}
+
+// react-ui 3 ships no icons: the close button takes this SVG (Lucide "x").
+function CloseIcon(props: ComponentProps<'svg'>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  );
 }
 
 const STATUS_COLOR: Record<NodeStatus, string> = {
@@ -126,10 +146,7 @@ export default function Inspector({
           />
           {model.name}
         </div>
-        <Button buttonType="muted" buttonSize="xxs" onClick={onClose}>
-          <span aria-hidden="true">×</span>
-          <span className={styles.srOnly}>Close</span>
-        </Button>
+        <Button tone="soft" size="micro" label="Close" icon={CloseIcon} iconOnly onClick={onClose} />
       </div>
       <h2 className={styles.title}>{node.title}</h2>
       <div className={styles.badges}>
@@ -138,9 +155,7 @@ export default function Inspector({
           {STATUS_LABEL[node.status]}
         </span>
       </div>
-      <Button buttonType="primary" fullWidth onClick={() => onOpenNode(nodeIndex)}>
-        Open record
-      </Button>
+      <Button tone="primary" size="regular" expand label="Open record" onClick={() => onOpenNode(nodeIndex)} />
       <section className={styles.section}>
         <div className={styles.heading}>Outgoing · {relations.outgoing.length}</div>
         {renderRows(relations.outgoing)}

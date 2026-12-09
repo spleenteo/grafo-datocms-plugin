@@ -185,3 +185,8 @@
 .chipTarget {
   opacity: 0.7;
 }
+
+/* The section's gap spaces the switches: no form field margin on top of it. */
+.switchField {
+  margin: 0;
+}

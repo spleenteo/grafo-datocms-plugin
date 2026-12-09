@@ -1,5 +1,5 @@
 import type { RenderModalCtx } from 'datocms-plugin-sdk';
-import { Canvas } from 'datocms-react-ui';
+import Canvas from 'datocms-react-ui/Canvas';
 import styles from './HelpModal.module.css';
 
 const SHORTCUTS: [string, string][] = [

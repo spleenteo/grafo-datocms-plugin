@@ -1,4 +1,6 @@
-import { Button, ButtonGroup, ButtonGroupButton, TextInput } from 'datocms-react-ui';
+import Button from 'datocms-react-ui/Button';
+import SegmentedControl from 'datocms-react-ui/SegmentedControl';
+import StringInput from 'datocms-react-ui/StringInput';
 import { useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import type { LabelMode } from '../graph/renderGraph';
 import styles from './CanvasControls.module.css';
@@ -86,11 +88,13 @@ interface Props {
   isReloadDisabled: boolean;
 }
 
-const LABEL_MODES: { mode: LabelMode; label: string }[] = [
-  { mode: 'smart', label: 'Smart' },
-  { mode: 'all', label: 'All' },
-  { mode: 'focus', label: 'On focus' },
+const LABEL_MODES: { value: LabelMode; label: string }[] = [
+  { value: 'smart', label: 'Smart' },
+  { value: 'all', label: 'All' },
+  { value: 'focus', label: 'On focus' },
 ];
+
+const SEARCH_ID = 'grafo-search';
 
 function matchLine(query: string, count: number): string | null {
   if (!query.trim()) return null;
@@ -102,11 +106,10 @@ function matchLine(query: string, count: number): string | null {
 export default function CanvasControls(props: Props) {
   const { query, matchCount, labelMode, distance, isAutoDistance, onReload, isReloadDisabled } = props;
   const line = matchLine(query, matchCount);
-  // TextInput types its ref as never null; it is null until the input mounts.
-  const inputRef = useRef<HTMLInputElement>(null!);
+  // StringInput takes no ref: the search is found by its id, once, on mount.
   const shouldFocusRef = useRef(props.focusSearchOnMount);
   useEffect(() => {
-    if (shouldFocusRef.current) inputRef.current.focus();
+    if (shouldFocusRef.current) document.getElementById(SEARCH_ID)?.focus();
   }, []);
   const results = query.trim() ? props.results : null;
 
@@ -125,15 +128,14 @@ export default function CanvasControls(props: Props) {
   const hasResults = results !== null && results.models.length + results.records.length > 0;
   const search = (
     <div className={`${styles.search} ${styles.auto}`}>
-      <TextInput
-        id="grafo-search"
-        name="grafo-search"
+      <StringInput
+        id={SEARCH_ID}
+        name={SEARCH_ID}
         placeholder={props.centerIntro ? 'Search records and models' : 'Search titles'}
         aria-label={props.centerIntro ? 'Search records and models' : 'Search titles'}
         value={query}
-        onChange={props.onQueryChange}
+        onChange={(next) => props.onQueryChange(next ?? '')}
         onKeyDown={onSearchKeyDown}
-        inputRef={inputRef}
       />
       {!hasResults && (
         <p className={styles.matchLine} role="status">
@@ -180,28 +182,20 @@ export default function CanvasControls(props: Props) {
       )}
 
       <div className={`${styles.corner} ${styles.topRight}`}>
-        <div className={styles.auto} role="group" aria-label="Labels">
-          <ButtonGroup>
-            {LABEL_MODES.map(({ mode, label }) => (
-              <ButtonGroupButton
-                key={mode}
-                selected={labelMode === mode}
-                onClick={() => props.onLabelModeChange(mode)}
-              >
-                {label}
-                {labelMode === mode && <span className={styles.srOnly}> (selected)</span>}
-              </ButtonGroupButton>
-            ))}
-          </ButtonGroup>
+        <div className={styles.auto}>
+          <SegmentedControl
+            ariaLabel="Labels"
+            options={LABEL_MODES}
+            value={labelMode}
+            onChange={props.onLabelModeChange}
+          />
         </div>
       </div>
 
       <div className={styles.bottomBar}>
         <p className={`${styles.stats} ${styles.auto}`}>
           <span title={props.statsTitle}>{props.stats}</span>
-          <Button buttonSize="xxs" onClick={onReload} disabled={isReloadDisabled}>
-            Reload
-          </Button>
+          <Button size="micro" label="Reload" onClick={onReload} disabled={isReloadDisabled} />
         </p>
         <div className={styles.bottomRight}>
           <div className={`${styles.distance} ${styles.auto}`}>

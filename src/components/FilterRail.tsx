@@ -1,4 +1,8 @@
-import { Button, ButtonGroup, ButtonGroupButton, SwitchField, TextInput } from 'datocms-react-ui';
+import Button from 'datocms-react-ui/Button';
+import FieldWrapper from 'datocms-react-ui/FieldWrapper';
+import SegmentedControl from 'datocms-react-ui/SegmentedControl';
+import StringInput from 'datocms-react-ui/StringInput';
+import SwitchInput from 'datocms-react-ui/SwitchInput';
 import { memo, useMemo, useState, type KeyboardEvent } from 'react';
 import { fieldStats, linksInto } from '../data/fieldStats';
 import { normalizeForSearch, orderModels, withoutLeadingSymbols, type ModelSort } from '../data/modelList';
@@ -33,10 +37,10 @@ function readSort(): ModelSort {
   }
 }
 
-const DIRECTIONS: { direction: Filters['direction']; label: string }[] = [
-  { direction: 'both', label: 'Both' },
-  { direction: 'out', label: 'Out' },
-  { direction: 'in', label: 'In' },
+const DIRECTIONS: { value: Filters['direction']; label: string }[] = [
+  { value: 'both', label: 'Both' },
+  { value: 'out', label: 'Out' },
+  { value: 'in', label: 'In' },
 ];
 
 function toggled<T>(set: ReadonlySet<T>, value: T): Set<T> {
@@ -73,12 +77,8 @@ function GroupHeader({
         <span>{title}</span>
       )}
       <span className={styles.headerActions}>
-        <Button buttonType="muted" buttonSize="xxs" onClick={onAll}>
-          All
-        </Button>
-        <Button buttonType="muted" buttonSize="xxs" onClick={onNone}>
-          None
-        </Button>
+        <Button size="micro" label="All" onClick={onAll} />
+        <Button size="micro" label="None" onClick={onNone} />
       </span>
     </div>
   );
@@ -225,13 +225,13 @@ function FilterRail({ graph, colorIndex, filters, onChange, resetFilters, onHelp
         />
         {hasListControls && (
           <>
-            <TextInput
+            <StringInput
               id="grafo-model-search"
               name="grafo-model-search"
               placeholder="Search models"
               aria-label="Search models"
               value={query}
-              onChange={setQuery}
+              onChange={(next) => setQuery(next ?? '')}
               onKeyDown={onSearchKeyDown}
             />
           </>
@@ -270,9 +270,11 @@ function FilterRail({ graph, colorIndex, filters, onChange, resetFilters, onHelp
           })}
         </div>
         {canTruncate && (
-          <Button buttonType="muted" buttonSize="xxs" onClick={() => setShowsAll(isTruncated)}>
-            {isTruncated ? `Show all (${modelOrder.length})` : 'Show fewer'}
-          </Button>
+          <Button
+            size="micro"
+            label={isTruncated ? `Show all (${modelOrder.length})` : 'Show fewer'}
+            onClick={() => setShowsAll(isTruncated)}
+          />
         )}
       </section>
 
@@ -312,13 +314,13 @@ function FilterRail({ graph, colorIndex, filters, onChange, resetFilters, onHelp
           }}
         />
         {!fieldsCollapsed && hasFieldSearch && (
-          <TextInput
+          <StringInput
             id="grafo-field-search"
             name="grafo-field-search"
             placeholder="Search fields"
             aria-label="Search fields"
             value={fieldQuery}
-            onChange={setFieldQuery}
+            onChange={(next) => setFieldQuery(next ?? '')}
             onKeyDown={onFieldSearchKeyDown}
           />
         )}
@@ -367,47 +369,43 @@ function FilterRail({ graph, colorIndex, filters, onChange, resetFilters, onHelp
       </section>
 
       <section className={styles.section}>
-        <SwitchField
+        <FieldWrapper
           id="grafo-outside"
-          name="grafo-outside"
-          label="Relations outside selection"
-          value={filters.showsOutside}
-          onChange={(showsOutside) => set({ showsOutside })}
+          container={{ className: styles.switchField }}
           hint={
             filters.showsOutside && filters.models.size === graph.models.length
               ? 'All models are selected: nothing is outside the selection.'
               : undefined
           }
-        />
+        >
+          <SwitchInput
+            name="grafo-outside"
+            label="Relations outside selection"
+            value={filters.showsOutside}
+            onChange={(showsOutside) => set({ showsOutside: !!showsOutside })}
+          />
+        </FieldWrapper>
         {filters.showsOutside && (
-          <ButtonGroup>
-            {DIRECTIONS.map(({ direction, label }) => (
-              <ButtonGroupButton
-                key={direction}
-                selected={filters.direction === direction}
-                onClick={() => set({ direction })}
-              >
-                {label}
-              </ButtonGroupButton>
-            ))}
-          </ButtonGroup>
+          <SegmentedControl
+            ariaLabel="Direction of the relations outside the selection"
+            options={DIRECTIONS}
+            value={filters.direction}
+            onChange={(direction) => set({ direction })}
+          />
         )}
-        <SwitchField
-          id="grafo-orphans"
-          name="grafo-orphans"
-          label="Hide orphans"
-          value={filters.hidesOrphans}
-          onChange={(hidesOrphans) => set({ hidesOrphans })}
-        />
+        <FieldWrapper id="grafo-orphans" container={{ className: styles.switchField }}>
+          <SwitchInput
+            name="grafo-orphans"
+            label="Hide orphans"
+            value={filters.hidesOrphans}
+            onChange={(hidesOrphans) => set({ hidesOrphans: !!hidesOrphans })}
+          />
+        </FieldWrapper>
       </section>
 
       <div className={styles.actions}>
-        <Button buttonType="muted" buttonSize="s" onClick={() => onChange(() => resetFilters())}>
-          Reset filters
-        </Button>
-        <Button buttonType="muted" buttonSize="s" onClick={onHelp}>
-          Help
-        </Button>
+        <Button size="small" label="Reset filters" onClick={() => onChange(() => resetFilters())} />
+        <Button size="small" label="Help" onClick={onHelp} />
       </div>
     </aside>
   );

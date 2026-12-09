@@ -1,5 +1,6 @@
 import type { RenderPageCtx } from 'datocms-plugin-sdk';
-import { Canvas, Spinner } from 'datocms-react-ui';
+import Canvas from 'datocms-react-ui/Canvas';
+import Spinner from 'datocms-react-ui/Spinner';
 import type { ReactNode } from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import GraphWorkspace from '../components/GraphWorkspace';
@@ -136,7 +137,7 @@ export default function GraphPage({ ctx }: { ctx: RenderPageCtx }) {
       </p>
     );
   } else if (state.status === 'loading') {
-    body = <Spinner placement="centered" />;
+    body = <Spinner />;
   } else if (state.status === 'error') {
     body = <p className={styles.error}>{state.message}</p>;
   } else if (graph) {

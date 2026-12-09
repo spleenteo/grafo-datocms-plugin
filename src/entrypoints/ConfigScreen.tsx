@@ -1,5 +1,8 @@
 import type { RenderConfigScreenCtx } from 'datocms-plugin-sdk';
-import { Button, Canvas, FieldGroup, Form, SelectField } from 'datocms-react-ui';
+import Button from 'datocms-react-ui/Button';
+import Canvas from 'datocms-react-ui/Canvas';
+import FieldWrapper from 'datocms-react-ui/FieldWrapper';
+import SelectInput from 'datocms-react-ui/SelectInput';
 import { useMemo, useState } from 'react';
 import { readPluginSettings } from '../data/pluginSettings';
 import { errorMessage } from '../utils/errorMessage';
@@ -31,8 +34,6 @@ export default function ConfigScreen({ ctx }: { ctx: RenderConfigScreenCtx }) {
   });
   const [saving, setSaving] = useState(false);
 
-  const byKey = (keys: string[]) =>
-    keys.map((k) => allOptions.find((o) => o.value === k)).filter((o): o is Option => !!o);
   const startingOptions = allOptions.filter((o) => !excluded.includes(o.value));
 
   async function save() {
@@ -54,54 +55,53 @@ export default function ConfigScreen({ ctx }: { ctx: RenderConfigScreenCtx }) {
   return (
     <Canvas ctx={ctx}>
       <div className={styles.root}>
-        <Form
+        <form
+          className="form"
           onSubmit={(e) => {
             e.preventDefault();
             if (canEdit) void save();
           }}
         >
-          <FieldGroup>
-            <SelectField
+          <FieldWrapper
+            id="excludedModels"
+            label="Excluded models"
+            hint="Never loaded nor shown in Grafo. The migrations model is excluded by default."
+          >
+            <SelectInput
               name="excludedModels"
-              id="excludedModels"
-              label="Excluded models"
-              hint="Never loaded nor shown in Grafo. The migrations model is excluded by default."
-              value={byKey(excluded)}
+              multiple
+              value={excluded}
               onChange={(next) => {
-                const keys = next.map((o) => o.value);
+                const keys = next ?? [];
                 setExcluded(keys);
                 setStarting((s) => s.filter((k) => !keys.includes(k)));
               }}
-              selectInputProps={{
-                isMulti: true,
-                isDisabled: !canEdit,
-                options: allOptions,
-                menuPlacement: 'auto',
-              }}
+              disabled={!canEdit}
+              options={allOptions}
+              menuPlacement="auto"
             />
-            <SelectField
+          </FieldWrapper>
+          <FieldWrapper
+            id="startingModels"
+            label="Starting models"
+            hint="Grafo opens with these models selected and shows their linked records as context. Leave empty to start with every model."
+          >
+            <SelectInput
               name="startingModels"
-              id="startingModels"
-              label="Starting models"
-              hint="Grafo opens with these models selected and shows their linked records as context. Leave empty to start with every model."
-              value={byKey(starting)}
-              onChange={(next) => setStarting(next.map((o) => o.value))}
-              selectInputProps={{
-                isMulti: true,
-                isDisabled: !canEdit,
-                options: startingOptions,
-                menuPlacement: 'auto',
-              }}
+              multiple
+              value={starting}
+              onChange={(next) => setStarting(next ?? [])}
+              disabled={!canEdit}
+              options={startingOptions}
+              menuPlacement="auto"
             />
-            {canEdit ? (
-              <Button type="submit" buttonType="primary" disabled={saving}>
-                Save
-              </Button>
-            ) : (
-              <p className={styles.note}>Only roles that can edit the schema can change these settings.</p>
-            )}
-          </FieldGroup>
-        </Form>
+          </FieldWrapper>
+          {canEdit ? (
+            <Button submit tone="primary" label="Save" busy={saving} />
+          ) : (
+            <p className={styles.note}>Only roles that can edit the schema can change these settings.</p>
+          )}
+        </form>
       </div>
     </Canvas>
   );
