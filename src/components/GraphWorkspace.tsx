@@ -1,4 +1,5 @@
 import type { RenderPageCtx } from 'datocms-plugin-sdk';
+import Button from 'datocms-react-ui/Button';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { expandAround } from '../data/expandAround';
 import { filterGraph, type Filters } from '../data/filterGraph';
@@ -264,6 +265,16 @@ export default function GraphWorkspace({
   // With nothing on the canvas the search reaches every record, so the editor
   // can start the view from a record found; otherwise it stays on what is shown.
   const isCanvasEmpty = visibleIds.size === 0;
+  // An empty canvas because of "Hide orphans" alone says so, with a way out:
+  // the records that would come back with the filter off.
+  const hiddenOrphanCount = useMemo(() => {
+    if (!isCanvasEmpty || !filters.hidesOrphans) return 0;
+    return filterGraph(graph, { ...filters, hidesOrphans: false }).coreIds.size;
+  }, [isCanvasEmpty, graph, filters]);
+  const showOrphans = useCallback(
+    () => changeFilters((prev) => ({ ...prev, hidesOrphans: false })),
+    [changeFilters],
+  );
   const matches = useMemo(
     () => searchTitles(graph, isCanvasEmpty ? null : visibleIds, query),
     [graph, isCanvasEmpty, visibleIds, query],
@@ -337,7 +348,19 @@ export default function GraphWorkspace({
           onPickResult={selectNode}
           onPickModel={pickModel}
           centerIntro={
-            isCanvasEmpty ? (
+            isCanvasEmpty && hiddenOrphanCount > 0 ? (
+              <>
+                <p>
+                  <strong>
+                    {hiddenOrphanCount} {hiddenOrphanCount === 1 ? 'record' : 'records'}
+                  </strong>{' '}
+                  hidden by "Hide orphans": none of them has a relation
+                </p>
+                <p>
+                  <Button size="small" label="Show orphans" onClick={showOrphans} />
+                </p>
+              </>
+            ) : isCanvasEmpty ? (
               <>
                 <p>
                   {isLargeGraph(graph) ? (
