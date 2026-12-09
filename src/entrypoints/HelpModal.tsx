@@ -1,5 +1,7 @@
 import type { RenderModalCtx } from 'datocms-plugin-sdk';
 import Canvas from 'datocms-react-ui/Canvas';
+import Heading from 'datocms-react-ui/Heading';
+import InfoList from 'datocms-react-ui/InfoList';
 import styles from './HelpModal.module.css';
 
 const SHORTCUTS: [string, string][] = [
@@ -18,22 +20,17 @@ export default function HelpModal({ ctx }: { ctx: RenderModalCtx }) {
     <Canvas ctx={ctx}>
       <div className={styles.root}>
         <section className={styles.section}>
-          <h2 className={styles.heading}>Keyboard shortcuts</h2>
-          <table className={styles.table}>
-            <tbody>
-              {SHORTCUTS.map(([keys, description]) => (
-                <tr key={keys}>
-                  <td>
-                    <kbd className={styles.kbd}>{keys}</kbd>
-                  </td>
-                  <td>{description}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <Heading level={2} className={styles.heading}>Keyboard shortcuts</Heading>
+          <InfoList>
+            {SHORTCUTS.map(([keys, description]) => (
+              <InfoList.Row key={keys} title={description}>
+                <kbd className={styles.kbd}>{keys}</kbd>
+              </InfoList.Row>
+            ))}
+          </InfoList>
         </section>
         <section className={styles.section}>
-          <h2 className={styles.heading}>How to read the graph</h2>
+          <Heading level={2} className={styles.heading}>How to read the graph</Heading>
           <ul className={styles.list}>
             <li>Node = record. Colour = model. Size = number of relations.</li>
             <li>Ring = published with unpublished changes. Dashed = draft.</li>
@@ -46,7 +43,7 @@ export default function HelpModal({ ctx }: { ctx: RenderModalCtx }) {
           </ul>
         </section>
         <section>
-          <h2 className={styles.heading}>What you see</h2>
+          <Heading level={2} className={styles.heading}>What you see</Heading>
           <p className={styles.text}>
             Only records your role can read. Data is loaded when Grafo opens and with Reload.
           </p>

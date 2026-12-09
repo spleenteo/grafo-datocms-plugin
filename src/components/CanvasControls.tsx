@@ -1,49 +1,51 @@
 import Button from 'datocms-react-ui/Button';
+import RangeInput from 'datocms-react-ui/RangeInput';
 import SegmentedControl from 'datocms-react-ui/SegmentedControl';
 import StringInput from 'datocms-react-ui/StringInput';
-import { useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import Tooltip from 'datocms-react-ui/Tooltip';
+import { useEffect, useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import type { LabelMode } from '../graph/renderGraph';
 import styles from './CanvasControls.module.css';
 
-function Icon({ children }: { children: ReactNode }) {
+// react-ui 3 ships no icons: the icon-only buttons take these SVGs.
+function Icon({ children, ...props }: ComponentProps<'svg'>) {
   return (
     <svg
       viewBox="0 0 24 24"
-      width={16}
-      height={16}
       fill="none"
       stroke="currentColor"
       strokeWidth={1.75}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      {...props}
     >
       {children}
     </svg>
   );
 }
 
-const PlusIcon = () => (
-  <Icon>
+const PlusIcon = (props: ComponentProps<'svg'>) => (
+  <Icon {...props}>
     <path d="M12 5v14" />
     <path d="M5 12h14" />
   </Icon>
 );
-const MinusIcon = () => (
-  <Icon>
+const MinusIcon = (props: ComponentProps<'svg'>) => (
+  <Icon {...props}>
     <path d="M5 12h14" />
   </Icon>
 );
-const FrameIcon = () => (
-  <Icon>
+const FrameIcon = (props: ComponentProps<'svg'>) => (
+  <Icon {...props}>
     <path d="M4 9V4h5" />
     <path d="M15 4h5v5" />
     <path d="M20 15v5h-5" />
     <path d="M9 20H4v-5" />
   </Icon>
 );
-const ShuffleIcon = () => (
-  <Icon>
+const ShuffleIcon = (props: ComponentProps<'svg'>) => (
+  <Icon {...props}>
     <path d="M16 3h5v5" />
     <path d="M4 20L21 3" />
     <path d="M21 16v5h-5" />
@@ -95,6 +97,13 @@ const LABEL_MODES: { value: LabelMode; label: string }[] = [
 ];
 
 const SEARCH_ID = 'grafo-search';
+
+const ZOOM_ACTIONS = [
+  { label: 'Zoom in', icon: PlusIcon, action: 'onZoomIn' },
+  { label: 'Zoom out', icon: MinusIcon, action: 'onZoomOut' },
+  { label: 'Fit to screen', icon: FrameIcon, action: 'onFit' },
+  { label: 'Rearrange layout', icon: ShuffleIcon, action: 'onRelayout' },
+] as const;
 
 function matchLine(query: string, count: number): string | null {
   if (!query.trim()) return null;
@@ -200,45 +209,42 @@ export default function CanvasControls(props: Props) {
         <div className={styles.bottomRight}>
           <div className={`${styles.distance} ${styles.auto}`}>
             <span aria-hidden="true">Distance</span>
-            <button
-              type="button"
-              className={styles.autoToggle}
-              aria-pressed={isAutoDistance}
-              title="Set the distance from the number of visible records and the canvas size"
-              onClick={props.onAutoDistanceToggle}
-            >
-              Auto
-              {isAutoDistance && <span className={styles.srOnly}> (on)</span>}
-            </button>
-            <input
-              id="grafo-distance"
-              type="range"
-              min={0.4}
-              max={3}
-              step={0.05}
-              value={distance}
-              aria-label="Node distance"
-              onChange={(e) => props.onDistanceChange(Number(e.target.value))}
-            />
+            <Tooltip label="Set the distance from the number of visible records and the canvas size">
+              <Button
+                tone="soft"
+                size="micro"
+                label="Auto"
+                pressed={isAutoDistance}
+                onClick={props.onAutoDistanceToggle}
+              />
+            </Tooltip>
+            <span className={styles.range}>
+              <RangeInput
+                id="grafo-distance"
+                name="grafo-distance"
+                min={0.4}
+                max={3}
+                step={0.05}
+                value={distance}
+                ariaLabel="Node distance"
+                onChange={(next) => props.onDistanceChange(next ?? 1)}
+              />
+            </span>
             <span className={styles.distanceValue}>{Number(distance.toFixed(2))}×</span>
           </div>
           <div className={`${styles.zoomStack} ${styles.auto}`}>
-            <button type="button" title="Zoom in" onClick={props.onZoomIn}>
-              <PlusIcon />
-              <span className={styles.srOnly}>Zoom in</span>
-            </button>
-            <button type="button" title="Zoom out" onClick={props.onZoomOut}>
-              <MinusIcon />
-              <span className={styles.srOnly}>Zoom out</span>
-            </button>
-            <button type="button" title="Fit to screen" onClick={props.onFit}>
-              <FrameIcon />
-              <span className={styles.srOnly}>Fit to screen</span>
-            </button>
-            <button type="button" title="Rearrange layout" onClick={props.onRelayout}>
-              <ShuffleIcon />
-              <span className={styles.srOnly}>Rearrange layout</span>
-            </button>
+            {ZOOM_ACTIONS.map(({ label, icon, action }) => (
+              <Button
+                key={label}
+                tone="ghost"
+                size="small"
+                label={label}
+                icon={icon}
+                iconOnly
+                tooltip={{ placement: 'left' }}
+                onClick={props[action]}
+              />
+            ))}
           </div>
         </div>
       </div>

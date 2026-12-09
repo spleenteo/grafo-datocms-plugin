@@ -2,7 +2,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  font-size: 0.875rem;
+  font-size: var(--font-size-m);
   color: var(--color--ink);
 }
 
@@ -95,7 +95,7 @@
   list-style: none;
   background: var(--color--surface);
   border: 1px solid var(--color--border);
-  border-radius: 6px;
+  border-radius: var(--radius-m);
   overflow: hidden;
 }
 
@@ -157,13 +157,14 @@
   padding: calc(var(--spacing-s) / 2) var(--spacing-s);
   background: var(--color--surface);
   border: 1px solid var(--color--border);
-  border-radius: 6px;
+  border-radius: var(--radius-m);
   color: var(--color--ink-subtle);
 }
 
-.distance input {
+
+.range {
+  display: flex;
   width: 96px;
-  accent-color: var(--color--ink-primary);
 }
 
 .distanceValue {
@@ -172,67 +173,16 @@
   color: var(--color--ink);
 }
 
-.autoToggle {
-  padding: 1px var(--spacing-s);
-  border: 1px solid var(--color--border);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--color--ink-subtle);
-  font: inherit;
-  font-size: var(--font-size-xs);
-  cursor: pointer;
-}
 
-.autoToggle:hover {
-  background: var(--color--selected--surface);
-}
 
-.autoToggle[aria-pressed='true'] {
-  border-color: var(--color--ink-primary);
-  background: var(--color--selected--surface);
-  color: var(--color--ink-primary);
-}
 
-.autoToggle:focus-visible {
-  outline: 2px solid var(--color--focus--border);
-  outline-offset: 1px;
-}
 
 .zoomStack {
   display: flex;
   flex-direction: column;
+  gap: var(--row-gap);
+  padding: var(--row-gap);
   background: var(--color--surface);
   border: 1px solid var(--color--border);
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.zoomStack button {
-  width: 36px;
-  height: 30px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color--ink);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.zoomStack button + button {
-  border-top: 1px solid var(--color--border);
-}
-
-.zoomStack button:hover {
-  background: var(--color--selected--surface);
-}
-
-.zoomStack button:focus-visible {
-  outline: 2px solid var(--color--focus--border);
-  outline-offset: -2px;
-}
-
-.srOnly {
-  composes: srOnly from './shared.module.css';
+  border-radius: var(--radius-m);
 }

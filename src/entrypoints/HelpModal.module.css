@@ -1,7 +1,7 @@
 .root {
   padding: var(--spacing-l);
   color: var(--color--ink);
-  font-size: 0.875rem;
+  font-size: var(--font-size-m);
 }
 
 .heading {
@@ -13,26 +13,11 @@
   margin-bottom: var(--spacing-l);
 }
 
-.table {
-  border-collapse: collapse;
-  width: 100%;
-}
-
-.table td {
-  padding: calc(var(--spacing-s) / 2) var(--spacing-s) calc(var(--spacing-s) / 2) 0;
-  vertical-align: top;
-}
-
-.table td:first-child {
-  white-space: nowrap;
-  width: 1%;
-}
-
 .kbd {
   display: inline-block;
   padding: 1px var(--spacing-s);
   border: 1px solid var(--color--border);
-  border-radius: 4px;
+  border-radius: var(--radius-s);
   background: var(--color--surface-muted);
   font-family: inherit;
   font-size: var(--font-size-xs);

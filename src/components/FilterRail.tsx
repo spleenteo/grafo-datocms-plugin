@@ -1,5 +1,7 @@
 import Button from 'datocms-react-ui/Button';
+import { DisclosureChevron } from 'datocms-react-ui/Chevron';
 import FieldWrapper from 'datocms-react-ui/FieldWrapper';
+import RawButton from 'datocms-react-ui/RawButton';
 import SegmentedControl from 'datocms-react-ui/SegmentedControl';
 import StringInput from 'datocms-react-ui/StringInput';
 import SwitchInput from 'datocms-react-ui/SwitchInput';
@@ -65,14 +67,14 @@ function GroupHeader({
   return (
     <div className={styles.header}>
       {onToggleCollapse ? (
-        <button
-          type="button"
+        <RawButton
           className={styles.collapse}
-          aria-expanded={!isCollapsed}
+          expandable={{ open: !isCollapsed }}
           onClick={onToggleCollapse}
         >
-          <span aria-hidden="true">{isCollapsed ? '▸' : '▾'}</span> {title}
-        </button>
+          <DisclosureChevron open={!isCollapsed} />
+          {title}
+        </RawButton>
       ) : (
         <span>{title}</span>
       )}
@@ -98,15 +100,18 @@ function SortHeader({
 }) {
   const isActive = sort === current;
   return (
-    <button
-      type="button"
-      className={`${styles.column} ${isActive ? styles.columnActive : ''}`}
-      aria-pressed={isActive}
+    <Button
+      tone="ghost"
+      size="micro"
+      label={
+        <>
+          {label}
+          {isActive && <span aria-hidden="true">{sort === 'name' ? ' ↑' : ' ↓'}</span>}
+        </>
+      }
+      pressed={isActive}
       onClick={() => onSort(sort)}
-    >
-      {label}
-      {isActive && <span aria-hidden="true">{sort === 'name' ? ' ↑' : ' ↓'}</span>}
-    </button>
+    />
   );
 }
 

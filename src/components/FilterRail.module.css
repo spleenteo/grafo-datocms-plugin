@@ -43,10 +43,10 @@
   align-items: center;
   gap: var(--spacing-s);
   padding: calc(var(--spacing-s) / 2) var(--spacing-s);
-  border-radius: 6px;
+  border-radius: var(--radius-s);
   cursor: pointer;
   user-select: none;
-  font-size: 0.875rem;
+  font-size: var(--font-size-m);
 }
 
 .model.off {
@@ -85,7 +85,7 @@
 
 .chip {
   padding: 2px var(--spacing-s);
-  border-radius: 4px;
+  border-radius: var(--radius-s);
   font: inherit;
   font-size: var(--font-size-xs);
   cursor: pointer;
@@ -111,38 +111,26 @@
 
 .empty {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--font-size-m);
   color: var(--color--ink-subtle);
 }
 
-/* Table-like header over the model rows; each label sorts by its column. */
+/* Table-like header over the model rows; each label is a ghost button that
+   sorts by its column. Its padding lines the text up with the rows. */
 .columns {
-  composes: sectionHeading from './shared.module.css';
   display: flex;
   justify-content: space-between;
-  padding: 0 var(--spacing-s);
 }
 
-.column {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  text-transform: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-
-.column:hover,
-.columnActive {
-  color: var(--color--ink);
-}
-
+/* Disclosure toggle in the section heading: RawButton has no look, the
+   heading gives the type, the chevron gives the state. */
 .collapse {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing-s) / 2);
   padding: 0;
   border: 0;
   background: none;
-  font: inherit;
   text-transform: inherit;
   color: inherit;
   cursor: pointer;
