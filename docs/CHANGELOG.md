@@ -2,6 +2,20 @@
 
 What changed in Grafo, by version. Newest first; each entry links the work and the decisions behind it.
 
+## v1.2.0 — 2026-12-09 — Built on the DatoCMS plugin SDK 3 and react-ui 3
+
+Grafo uses the components of the DatoCMS interface, in the light and in the dark theme. Configurations and saved filters from 1.1.0 still load.
+
+- **Dependencies**: datocms-plugin-sdk 3.0.0 and datocms-react-ui 3.1.0. The tab icon is the Lucide `network` icon, since SDK 3 takes Lucide names.
+- **Controls**: zoom, fit and rearrange are icon buttons with tooltips; the distance slider is a react-ui range input; the label modes and the relation directions are segmented controls; the config screen uses one multi-select per setting.
+- **Filters**: status and relation-field chips are toggle buttons, with counts and targets in their tooltips. The Model and Records sort and the Relation fields section use react-ui buttons and chevrons.
+- **Inspector and search**: relation rows and search results are react-ui row lists. A row hidden by the filters is dimmed and opens the record.
+- **Labels**: the label modes have a visible "Labels" caption and a tooltip that explains Smart, All and On focus.
+- **Empty canvas**: when "Hide orphans" alone empties the canvas, a message gives the number of hidden records and a Show orphans button.
+- **Help**: the shortcuts are an info list with the keys on the right.
+
+---
+
 ## v1.1.0 — 2026-10-19 — Usable on large projects
 
 Grafo stays readable on projects with thousands of records and dozens of models: a calmer canvas, findable models and relation fields, and a starting point that doesn't draw everything.
